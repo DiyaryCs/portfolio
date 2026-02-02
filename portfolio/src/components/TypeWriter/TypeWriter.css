@@ -1,0 +1,32 @@
+.typewriter {
+    display: inline-flex;
+    align-items: center;
+    min-height: 1.5em;
+}
+
+.typewriter-text {
+    color: var(--color-primary);
+    font-weight: 600;
+}
+
+.typewriter-cursor {
+    display: inline-block;
+    width: 3px;
+    height: 1.2em;
+    background: var(--color-primary);
+    margin-left: 2px;
+    animation: blink 1s step-end infinite;
+}
+
+@keyframes blink {
+
+    0%,
+    50% {
+        opacity: 1;
+    }
+
+    51%,
+    100% {
+        opacity: 0;
+    }
+}
