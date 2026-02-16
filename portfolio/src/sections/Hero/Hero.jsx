@@ -68,10 +68,11 @@ export default function Hero() {
                         <FiArrowDown />
                         View Projects
                     </button>
-                    <button className="btn btn-secondary" disabled title="CV coming soon">
+                    <a href="/cv.html" target="_blank" rel="noopener noreferrer" className="btn btn-secondary">
                         <FiDownload />
                         Download CV
-                    </button>
+                    </a>
+
                     <button className="btn btn-outline" onClick={scrollToContact}>
                         <FiMail />
                         Contact Me

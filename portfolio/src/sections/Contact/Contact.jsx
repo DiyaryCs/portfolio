@@ -8,8 +8,8 @@ const contactMethods = [
     {
         icon: <FiMail />,
         label: 'Email',
-        value: 'diyaryomar@email.com',
-        href: 'mailto:diyaryomar@email.com',
+        value: 'dearyomar67@gmail.com',
+        href: 'mailto:dearyomar67@gmail.com',
     },
     {
         icon: <FaWhatsapp />,

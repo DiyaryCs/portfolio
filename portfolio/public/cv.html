@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diyary Omar Mahmood - CV</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #0a0a0f 0%, #1a1a24 100%);
+            color: #f4f4f5;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .cv-container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #111118 0%, #1a1a24 100%);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 60px rgba(0, 212, 170, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Header Section */
+        .cv-header {
+            background: linear-gradient(135deg, #00d4aa 0%, #7c3aed 100%);
+            padding: 50px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cv-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 60%);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            50% {
+                transform: rotate(180deg);
+            }
+        }
+
+        .cv-profile-image {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid rgba(0, 0, 0, 0.3);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+            position: relative;
+        }
+
+        .cv-name {
+            font-size: 2.8rem;
+            font-weight: 700;
+            color: #000;
+            margin-bottom: 8px;
+            position: relative;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .cv-title {
+            font-size: 1.1rem;
+            font-weight: 500;
+            color: rgba(0, 0, 0, 0.8);
+            position: relative;
+        }
+
+        /* Body Section */
+        .cv-body {
+            padding: 40px;
+        }
+
+        /* Contact Bar */
+        .contact-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            padding: 20px;
+            background: rgba(0, 212, 170, 0.1);
+            border-radius: 16px;
+            margin-bottom: 35px;
+            border: 1px solid rgba(0, 212, 170, 0.2);
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+            color: #a1a1aa;
+        }
+
+        .contact-item span {
+            color: #00d4aa;
+        }
+
+        /* Section Styles */
+        .section {
+            margin-bottom: 35px;
+        }
+
+        .section-title {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #00d4aa;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid rgba(0, 212, 170, 0.3);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(180deg, #00d4aa, #7c3aed);
+            border-radius: 2px;
+        }
+
+        /* Profile Summary */
+        .profile-text {
+            font-size: 1rem;
+            line-height: 1.8;
+            color: #a1a1aa;
+        }
+
+        .profile-text strong {
+            color: #f4f4f5;
+        }
+
+        /* Experience & Projects */
+        .experience-item {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border-left: 3px solid #00d4aa;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            background: rgba(0, 212, 170, 0.05);
+            transform: translateX(5px);
+        }
+
+        .experience-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .experience-title {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f4f4f5;
+        }
+
+        .experience-company {
+            color: #00d4aa;
+            font-weight: 500;
+        }
+
+        .experience-date {
+            font-size: 0.85rem;
+            color: #71717a;
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px 12px;
+            border-radius: 20px;
+        }
+
+        .experience-desc {
+            font-size: 0.95rem;
+            color: #a1a1aa;
+            line-height: 1.6;
+        }
+
+        .tech-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .tech-tag {
+            font-size: 0.75rem;
+            padding: 4px 10px;
+            background: rgba(0, 212, 170, 0.15);
+            color: #00d4aa;
+            border-radius: 20px;
+            font-weight: 500;
+        }
+
+        /* Skills Grid */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-category {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .skill-category-title {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: #f4f4f5;
+            margin-bottom: 12px;
+        }
+
+        .skill-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+
+        .skill-item {
+            font-size: 0.8rem;
+            padding: 4px 10px;
+            background: rgba(124, 58, 237, 0.15);
+            color: #a78bfa;
+            border-radius: 6px;
+        }
+
+        /* Languages */
+        .languages-grid {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .language-item {
+            flex: 1;
+            min-width: 150px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 18px;
+            text-align: center;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .language-name {
+            font-size: 1rem;
+            font-weight: 600;
+            color: #f4f4f5;
+            margin-bottom: 6px;
+        }
+
+        .language-level {
+            font-size: 0.85rem;
+            color: #00d4aa;
+        }
+
+        /* Education */
+        .education-item {
+            display: flex;
+            gap: 15px;
+            align-items: flex-start;
+        }
+
+        .education-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #00d4aa, #7c3aed);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+
+        .education-content h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: #f4f4f5;
+            margin-bottom: 4px;
+        }
+
+        .education-content p {
+            font-size: 0.9rem;
+            color: #a1a1aa;
+        }
+
+        /* Footer */
+        .cv-footer {
+            text-align: center;
+            padding: 25px;
+            background: rgba(0, 0, 0, 0.3);
+            color: #71717a;
+            font-size: 0.85rem;
+        }
+
+        /* Print Styles */
+        @media print {
+            body {
+                background: white;
+                color: #1a1a24;
+                padding: 0;
+            }
+
+            .cv-container {
+                box-shadow: none;
+                border: none;
+                background: white;
+            }
+
+            .cv-header {
+                background: #00d4aa !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .section-title {
+                color: #00a888;
+            }
+
+            .experience-item {
+                border-left-color: #00a888;
+                background: #f8f8f8;
+            }
+
+            .tech-tag,
+            .skill-item {
+                background: #e0f7f1;
+                color: #00795a;
+            }
+
+            .profile-text,
+            .experience-desc {
+                color: #444;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .cv-name {
+                font-size: 2rem;
+            }
+
+            .cv-body {
+                padding: 25px;
+            }
+
+            .experience-header {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="cv-container">
+        <!-- Header -->
+        <header class="cv-header">
+            <img src="/profile.jpg" alt="Diyary Omar Mahmood" class="cv-profile-image">
+            <h1 class="cv-name">Diyary Omar Mahmood</h1>
+            <p class="cv-title">Computer Science Student | Full-Stack Developer | IoT & AI Enthusiast</p>
+        </header>
+
+        <!-- Body -->
+        <main class="cv-body">
+            <!-- Contact Bar -->
+            <div class="contact-bar">
+                <div class="contact-item">
+                    <span>📧</span> dearyomar67@gmail.com
+                </div>
+                <div class="contact-item">
+                    <span>📱</span> +964 750 108 6854
+                </div>
+                <div class="contact-item">
+                    <span>💬</span> WhatsApp Available
+                </div>
+                <div class="contact-item">
+                    <span>📍</span> Hajiawa, Slemani, Kurdistan, Iraq
+                </div>
+            </div>
+
+            <!-- Profile Summary -->
+            <section class="section">
+                <h2 class="section-title">Profile Summary</h2>
+                <p class="profile-text">
+                    Stage 4 Computer Science student with <strong>5+ years of hands-on experience</strong> in software
+                    development
+                    and over <strong>10 years</strong> immersed in computer technology. I specialize in building
+                    <strong>real-world systems</strong>—from offline management applications and web platforms to
+                    IoT-based
+                    smart home solutions. My expertise spans the full stack with a strong focus on solving practical
+                    problems
+                    through clean, maintainable code and security-conscious architecture.
+                </p>
+            </section>
+
+            <!-- Experience -->
+            <section class="section">
+                <h2 class="section-title">Experience</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">Content Writer</div>
+                            <div class="experience-company">Eva Group</div>
+                        </div>
+
+                    </div>
+                    <p class="experience-desc">
+                        Creating a high level animation content for Eva Group in lecture are prepare for student
+                        in 12 grade in powerpoint
+                    </p>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">Full-Stack Developer</div>
+                            <div class="experience-company">Freelance / Personal Projects</div>
+                        </div>
+                        <span class="experience-date">2+ Years</span>
+                    </div>
+                    <p class="experience-desc">
+                        Designed and developed complete business management systems, web applications, and mobile apps
+                        for clients and personal ventures. Built production-ready solutions handling real business
+                        operations.
+                    </p>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div>
+                            <div class="experience-title">Desktop Application Developer</div>
+                            <div class="experience-company">Freelance / Personal Projects</div>
+                        </div>
+                        <span class="experience-date">3+ Years</span>
+                    </div>
+                    <p class="experience-desc">
+                        Designed and developed complete business management systems
+                        for clients and personal ventures. Built production-ready solutions handling real business
+                        operations.
+                    </p>
+                </div>
+            </section>
+
+            <!-- Key Projects -->
+            <section class="section">
+                <h2 class="section-title">Key Projects</h2>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Smart House System</div>
+                        <span class="experience-date">IoT + Mobile</span>
+                    </div>
+                    <p class="experience-desc">
+                        Mobile application controlling IoT-based smart home with real-time monitoring,
+                        gas/fire alerts, and section control via Arduino integration.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Flutter</span>
+                        <span class="tech-tag">Firebase</span>
+                        <span class="tech-tag">Arduino</span>
+                        <span class="tech-tag">IoT</span>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">Koga & Ara Store</div>
+                        <span class="experience-date">Business Management</span>
+                    </div>
+                    <p class="experience-desc">
+                        Comprehensive offline warehouse management and accounting systems with inventory tracking,
+                        financial reporting, and full business operations support.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">C#</span>
+                        <span class="tech-tag">Windows Forms</span>
+                        <span class="tech-tag">SQL Server</span>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">InKurdistan</div>
+                        <span class="experience-date">Web Application</span>
+                    </div>
+                    <p class="experience-desc">
+                        Interactive travel guide web application showcasing Kurdistan's history, attractions,
+                        restaurants, and hotels with an engaging user experience.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">React</span>
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">REST API</span>
+                    </div>
+                </div>
+
+                <div class="experience-item">
+                    <div class="experience-header">
+                        <div class="experience-title">OpenCV Motion Tracking</div>
+                        <span class="experience-date">Computer Vision</span>
+                    </div>
+                    <p class="experience-desc">
+                        Real-time motion detection system with automatic video recording and GUI-based monitoring
+                        interface.
+                    </p>
+                    <div class="tech-tags">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">OpenCV</span>
+                        <span class="tech-tag">Computer Vision</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Skills -->
+            <section class="section">
+                <h2 class="section-title">Technical Skills</h2>
+                <div class="skills-grid">
+                    <div class="skill-category">
+                        <div class="skill-category-title">Languages</div>
+                        <div class="skill-list">
+                            <span class="skill-item">C#</span>
+                            <span class="skill-item">Java</span>
+                            <span class="skill-item">Python</span>
+                            <span class="skill-item">JavaScript</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">Frontend</div>
+                        <div class="skill-list">
+                            <span class="skill-item">React.js</span>
+                            <span class="skill-item">Tailwind</span>
+                            <span class="skill-item">Bootstrap</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">Backend</div>
+                        <div class="skill-list">
+                            <span class="skill-item">ASP.NET Core</span>
+                            <span class="skill-item">REST APIs</span>
+                            <span class="skill-item">EF Core</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">Mobile</div>
+                        <div class="skill-list">
+                            <span class="skill-item">Flutter</span>
+                            <span class="skill-item">Firebase</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">Databases</div>
+                        <div class="skill-list">
+                            <span class="skill-item">SQL Server</span>
+                            <span class="skill-item">MySQL</span>
+                            <span class="skill-item">Oracle</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">Tools & Other</div>
+                        <div class="skill-list">
+                            <span class="skill-item">Git/GitHub</span>
+                            <span class="skill-item">Figma</span>
+                            <span class="skill-item">Premiere</span>
+                        </div>
+                    </div>
+                    <div class="skill-category">
+                        <div class="skill-category-title">AI & Machine Learning</div>
+                        <div class="skill-list">
+                            <span class="skill-item">Prompt Engineering</span>
+                            <span class="skill-item">ML Algorithms</span>
+                            <span class="skill-item">Computer Vision</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Languages -->
+            <section class="section">
+                <h2 class="section-title">Languages</h2>
+                <div class="languages-grid">
+                    <div class="language-item">
+                        <div class="language-name">Kurdish</div>
+                        <div class="language-level">Native</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">English</div>
+                        <div class="language-level">Good</div>
+                    </div>
+                    <div class="language-item">
+                        <div class="language-name">Arabic</div>
+                        <div class="language-level">Beginner</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Education -->
+            <section class="section">
+                <h2 class="section-title">Education</h2>
+                <div class="education-item">
+                    <div class="education-icon">🎓</div>
+                    <div class="education-content">
+                        <h3>Bachelor of Computer Science</h3>
+                        <p>Stage 4 (Final Year) • Currently Enrolled</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="cv-footer">
+            <p>References available upon request • Portfolio: diyaryomar.dev</p>
+        </footer>
+    </div>
+
+    <script>
+        // Auto-print prompt for PDF download
+        if (window.location.search.includes('print=true')) {
+            window.onload = () => window.print();
+        }
+    </script>
+</body>
+
+</html>
